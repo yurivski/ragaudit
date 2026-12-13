@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ragaudit"
+version = "0.1.0"
+description = "Prepara documentos para RAG mascarando dados pessoais e gera relatório de auditoria."
+requires-python = ">=3.10"
+
+dependencies = [
+    "psycopg2-binary",
+]
+
+[tools.setuptools.packages.find]
+where = ["src"]
