@@ -1,0 +1,15 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: ragaudit_db
+    environment::
+      POSTGRES_USER: yuri
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ragaudit
+    ports:
+      - "5433:5432"
+    volumes:
+      - ragaudit_data:var/lib/postgresql/data
+
+volumes:
+  ragaudit_data:
