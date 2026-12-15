@@ -1,15 +1,16 @@
 services:
   db:
-    image: pgvector/pgvector:pg16
+    image: pgvector/pgvector:pg17
     container_name: ragaudit_db
-    environment::
-      POSTGRES_USER: yuri
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ragaudit
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
     ports:
-      - "5433:5432"
+       - "127.0.0.1:5434:5432"
     volumes:
-      - ragaudit_data:var/lib/postgresql/data
+      - ragaudit_dados:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
 
 volumes:
-  ragaudit_data:
+  ragaudit_dados:
