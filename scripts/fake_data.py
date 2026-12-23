@@ -128,17 +128,17 @@ for number in range(1, QUANTITY + 1):
         text = build_contract(number, name, cpf, email, phone, company, cnpj)
 
     candidates = [
-        ("nome", name),
+        ("name", name),
         ("cpf", cpf),
         ("cnpj", cnpj),
         ("email", email),
-        ("telefone", phone),
+        ("phone", phone),
     ]
 
     items = []
     for data_type, value in candidates:
         if value in text:
-            items.append({"tipo": data_type, "valor": value})
+            items.append({"type": data_type, "value": value})
             count_by_type[data_type] = count_by_type.get(data_type, 0) + 1
 
     file_name = f"doc_{number:04d}.txt"
@@ -147,7 +147,8 @@ for number in range(1, QUANTITY + 1):
     with open(path, "w", encoding="utf-8") as file:
         file.write(text)
 
-    full_labels.append({"arquivo": file_name, "itens": items})
+    full_labels.append({"file": file_name, "items": items})
+    full_labels.append({"file": file_name, "items": items})
 
 labels_path = labels_dir / "gabarito_sintetico.json"
 with open(labels_path, "w", encoding="utf-8") as file:
