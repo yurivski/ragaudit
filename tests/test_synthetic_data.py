@@ -3,7 +3,7 @@ from pathlib import Path
 
 from ragaudit.validators import is_valid_cpf
 
-.
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 GABARITO_PATH = PROJECT_ROOT / "data" / "gabaritos" / "gabarito_sintetico.json"
 
